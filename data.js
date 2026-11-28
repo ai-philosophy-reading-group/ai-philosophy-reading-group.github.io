@@ -66,8 +66,21 @@ window.GROUP = {
       date: '2026-11-14', start: '13:00', end: '14:30', week: 5,
       topic: 'Steering Language Models With Activation Engineering',
       presenter: 'Ruiting Jiang',
+      handouts: [{file: 'actadd-2026-11-14.pdf', title: 'Download Activation Engineering materials (PDF)'}],
       readings: [
         {title: 'Steering Language Models With Activation Engineering', url: 'https://arxiv.org/abs/2308.10248'}
+      ]
+    }, {
+      date: '2026-11-21', isBreak: true,
+      topic: 'No meeting — PSA break',
+      description: 'Break for the Philosophy of Science Association meeting.',
+      readings: []
+    }, {
+      date: '2026-11-28', start: '13:00', end: '14:30', week: 7,
+      topic: 'Circuit Tracing: Revealing Computational Graphs in Language Models',
+      presenter: 'Minzhe Li',
+      readings: [
+        {title: 'Circuit Tracing: Revealing Computational Graphs in Language Models', url: 'https://transformer-circuits.pub/2025/attribution-graphs/methods.html'}
       ]
     }],
     readingGroups: [

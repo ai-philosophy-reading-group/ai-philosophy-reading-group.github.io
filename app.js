@@ -17,7 +17,7 @@
     $('schedule-note').textContent=semester.scheduleNote || '';
     $('meetings').replaceChildren();
     const meetings=[...semester.meetings].sort((a,b)=>a.date.localeCompare(b.date));
-    const next=semester.id===data.currentSemester ? meetings.find(m=>m.date>today || (m.date===today && (!m.end || easternTime<m.end))) : null;
+    const next=semester.id===data.currentSemester ? meetings.find(m=>!m.isBreak && (m.date>today || (m.date===today && (!m.end || easternTime<m.end)))) : null;
     for(const m of meetings){
       const card=el('details','meeting'+(m===next?' meeting-upcoming':''));
       card.open=m===next;
@@ -26,14 +26,16 @@
       const statuses=[];if(m.first)statuses.push('First meeting');if(m.week!=null)statuses.push('Week '+m.week);if(m===next)statuses.push(m.date===today?'Today':'Upcoming');
       if(statuses.length)summary.append(el('p','meeting-status',statuses.join(' · ')));
       const date=el('time','meeting-date',new Intl.DateTimeFormat('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(m.date+'T12:00:00Z')));date.dateTime=m.date;
-      summary.append(date,el('p','meeting-time',range(m)+' ET'),el('h3','',m.topic));
+      summary.append(date);
+      if(!m.isBreak)summary.append(el('p','meeting-time',range(m)+' ET'));
+      summary.append(el('h3','',m.topic));
       card.append(summary,content);
       if(m.leader) content.append(el('p','meeting-meta','Discussion leader: '+m.leader));
       if(m.presenter) content.append(el('p','meeting-meta','Presenter: '+m.presenter));
       if(m.location)content.append(el('p','meeting-meta',m.location));
       if(m.meetingUrl){const p=el('p','meeting-meta');p.append(link('Join the meeting',m.meetingUrl));content.append(p);}
       if(m.description)content.append(el('p','meeting-description',m.description));
-      const ul=el('ul');for(const r of m.readings){const li=el('li');if(r.author)li.append(document.createTextNode(r.author+', '));li.append(link(r.title,r.url));ul.append(li);}content.append(ul);
+      const ul=el('ul');for(const r of m.readings){const li=el('li');if(r.author)li.append(document.createTextNode(r.author+', '));li.append(link(r.title,r.url));ul.append(li);}if(m.readings.length)content.append(ul);
       const handouts=m.handouts || (m.handout ? [{file:m.handout,title:m.handoutLabel || 'Download handout (PDF)'}] : []);
       for(const h of handouts){
         if(!/^[a-zA-Z0-9][a-zA-Z0-9._-]*\.pdf$/.test(h.file))continue;
