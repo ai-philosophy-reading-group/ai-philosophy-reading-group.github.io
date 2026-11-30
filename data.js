@@ -79,8 +79,16 @@ window.GROUP = {
       date: '2026-11-28', start: '13:00', end: '14:30', week: 7,
       topic: 'Circuit Tracing: Revealing Computational Graphs in Language Models',
       presenter: 'Minzhe Li',
+      handouts: [{file: 'circuit-tracing-2026-11-28.pdf', title: 'Download Circuit Tracing materials (PDF)'}],
       readings: [
         {title: 'Circuit Tracing: Revealing Computational Graphs in Language Models', url: 'https://transformer-circuits.pub/2025/attribution-graphs/methods.html'}
+      ]
+    }, {
+      date: '2026-12-05', start: '13:00', end: '14:30', week: 8,
+      topic: 'On the Biology of a Large Language Model',
+      presenter: 'Caitlin',
+      readings: [
+        {title: 'On the Biology of a Large Language Model', url: 'https://transformer-circuits.pub/2025/attribution-graphs/biology.html'}
       ]
     }],
     readingGroups: [
