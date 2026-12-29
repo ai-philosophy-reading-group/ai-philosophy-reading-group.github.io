@@ -90,6 +90,39 @@ window.GROUP = {
       readings: [
         {title: 'On the Biology of a Large Language Model', url: 'https://transformer-circuits.pub/2025/attribution-graphs/biology.html'}
       ]
+    }, {
+      date: '2026-12-12', start: '13:00', end: '14:30', week: 9,
+      topic: 'Verbalizable Representations Form a Global Workspace in Language Models',
+      presenter: 'John',
+      readings: [
+        {title: 'Verbalizable Representations Form a Global Workspace in Language Models', url: 'https://arxiv.org/abs/2607.15495'}
+      ]
+    }, {
+      date: '2026-12-19', start: '13:00', end: '14:30', week: 10,
+      topic: 'Universal and Transferable Adversarial Attacks on Aligned Language Models',
+      presenter: 'Ruiting Jiang',
+      handouts: [{file: 'adversarial-attacks-slides-2026-12-19.pdf', title: 'Download presentation slides (PDF)'}],
+      readings: [
+        {title: 'Universal and Transferable Adversarial Attacks on Aligned Language Models', url: 'https://arxiv.org/abs/2307.15043'}
+      ]
+    }, {
+      date: '2026-12-26', isBreak: true,
+      topic: 'No meeting — winter break',
+      description: 'The reading group is taking a two-week break. Meetings resume on January 9, 2027.',
+      readings: []
+    }, {
+      date: '2027-01-02', isBreak: true,
+      topic: 'No meeting — winter break',
+      description: 'The reading group is taking a two-week break. Meetings resume on January 9, 2027.',
+      readings: []
+    }, {
+      date: '2027-01-09', start: '13:00', end: '14:30', week: 13,
+      topic: 'Constitutional Classifiers',
+      presenter: 'Fangjing',
+      readings: [
+        {title: 'Constitutional Classifiers++: Efficient Production-Grade Defenses against Universal Jailbreaks', url: 'http://arxiv.org/abs/2601.04603'},
+        {title: 'Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming', url: 'http://arxiv.org/abs/2501.18837'}
+      ]
     }],
     readingGroups: [
       {topic: 'Representations and geometry', papers: [
